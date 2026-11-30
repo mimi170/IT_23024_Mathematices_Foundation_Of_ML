@@ -2226,6 +2226,7 @@ There are two main types of random variables.
 
 A discrete random variable takes countable values.
 
+
 **Examples:**
 
 - Number of students in a classroom.
