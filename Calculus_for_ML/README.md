@@ -1196,11 +1196,7 @@ $$
 
 The exact area is:
 
-$$
-\int_0^2 x\,dx
-=
-\left[\frac{x^2}{2}\right]_0^2
-$$
+
 
 $$
 =\frac{4}{2}-0
