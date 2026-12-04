@@ -1222,11 +1222,7 @@ $$
 
 Then,
 
-$$
-\boxed{
-\int x^n\,dx=\frac{x^{n+1}}{n+1}+C
-}
-$$
+
 
 Example:
 
@@ -1234,17 +1230,13 @@ $$
 \int x^3\,dx
 $$
 
-$$
-\boxed{=\frac{x^4}{4}+C}
-$$
+
 
 ### Rule 2: Constant Rule
 
 The integral of a constant is the constant multiplied by the variable.
 
-$$
-\boxed{\int k\,dx=kx+C}
-$$
+
 
 Example:
 
@@ -1260,11 +1252,7 @@ $$
 
 A constant can be taken outside the integral.
 
-$$
-\boxed{
-\int kf(x)\,dx=k\int f(x)\,dx
-}
-$$
+
 
 Example:
 
@@ -1284,13 +1272,7 @@ $$
 
 The integral of a sum is equal to the sum of the individual integrals.
 
-$$
-\boxed{
-\int[f(x)+g(x)]\,dx
-=
-\int f(x)\,dx+\int g(x)\,dx
-}
-$$
+
 
 Example:
 
@@ -1310,13 +1292,7 @@ $$
 
 The integral of a difference is equal to the difference of the individual integrals.
 
-$$
-\boxed{
-\int[f(x)-g(x)]\,dx
-=
-\int f(x)\,dx-\int g(x)\,dx
-}
-$$
+
 
 Example:
 
@@ -1340,14 +1316,6 @@ Definite integrals have several important properties.
 
 ### Formula
 
-$$
-\boxed{
-\int_a^b f(x)\,dx
-=
-\int_a^c f(x)\,dx+
-\int_c^b f(x)\,dx
-}
-$$
 
 Where $a\leq c\leq b$.
 
@@ -1402,13 +1370,6 @@ $$
 
 ### Formula
 
-$$
-\boxed{
-\int_a^b f(x)\,dx
-=
--\int_b^a f(x)\,dx
-}
-$$
 
 ### Example
 
@@ -1482,15 +1443,6 @@ $$
 $$
 
 ### Property 5: Integral of a Sum
-
-$$
-\boxed{
-\int_a^b[f(x)+g(x)]\,dx
-=
-\int_a^b f(x)\,dx+
-\int_a^b g(x)\,dx
-}
-$$
 
 ### Property 6: Constant Multiple
 
