@@ -1150,14 +1150,7 @@ $$
 
 The definite integral can be expressed as the limit of a Riemann Sum:
 
-$$
-\boxed{
-\int_a^b f(x)\,dx
-=
-\lim_{n\to\infty}
-\sum_{i=1}^{n}f(x_i^*)\Delta x
-}
-$$
+
 
 ### Example
 
