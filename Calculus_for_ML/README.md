@@ -916,3 +916,848 @@ $$
 **Remember:** Outer Derivative × Inner Derivative = Chain Rule.
 
 ---
+# Lecture 19: Integration for Machine Learning
+
+## 1. Introduction to Integration
+
+Integration is one of the fundamental concepts of Calculus. It is the reverse process of differentiation.
+
+Differentiation measures the rate of change of a function, whereas Integration measures the accumulation of quantities over an interval.
+
+### Definition
+
+Integration is a mathematical process used to calculate the area under a curve, accumulated quantities, and the total value of a continuously changing function.
+
+**Example:**
+
+If,
+
+$$
+\frac{d}{dx}(x^2)=2x
+$$
+
+Then,
+
+$$
+\int 2x\,dx=x^2+C
+$$
+
+Here, $C$ is the constant of integration.
+
+### Importance of Integration in Machine Learning
+
+Integration is useful in Machine Learning for:
+
+1. Calculating probability distributions.
+2. Finding expected values.
+3. Understanding continuous probability.
+4. Calculating areas under curves.
+5. Working with loss functions and mathematical models.
+6. Understanding continuous data distributions.
+
+---
+
+## 2. Relationship Between Differentiation and Integration
+
+Differentiation and Integration are inverse mathematical operations.
+
+- Differentiation finds the rate of change.
+- Integration finds the accumulated quantity.
+
+**Example:**
+
+Given,
+
+$$
+f(x)=x^3
+$$
+
+Differentiation:
+
+$$
+f'(x)=3x^2
+$$
+
+Integration:
+
+$$
+\int 3x^2\,dx=x^3+C
+$$
+
+Therefore, integration reverses differentiation, up to a constant.
+
+---
+
+## 3. Indefinite Integral
+
+### Definition
+
+An indefinite integral is an integral without upper and lower limits. It represents a family of antiderivatives of a function.
+
+It always includes a constant of integration, $C$.
+
+### General Formula
+
+$$
+\boxed{\int f(x)\,dx=F(x)+C}
+$$
+
+Where,
+
+$$
+F'(x)=f(x)
+$$
+
+Here:
+- $f(x)$ = Integrand
+- $dx$ = Variable of integration
+- $F(x)$ = Antiderivative
+- $C$ = Constant of integration
+
+### Example 1
+
+Find:
+
+$$
+\int 3x^2\,dx
+$$
+
+Solution:
+
+Using the Power Rule of Integration,
+
+$$
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C
+$$
+
+Therefore,
+
+$$
+\int 3x^2\,dx
+=3\left(\frac{x^3}{3}\right)+C
+$$
+
+$$
+\boxed{\int 3x^2\,dx=x^3+C}
+$$
+
+### Example 2
+
+Find:
+
+$$
+\int 5x^4\,dx
+$$
+
+Solution:
+
+$$
+=5\left(\frac{x^5}{5}\right)+C
+$$
+
+$$
+\boxed{=x^5+C}
+$$
+
+---
+
+## 4. Definite Integral
+
+### Definition
+
+A definite integral is an integral with a lower limit and an upper limit. It calculates the accumulated value of a function over a specific interval.
+
+### General Formula
+
+$$
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)}
+$$
+
+Where:
+- $a$ = Lower limit
+- $b$ = Upper limit
+- $f(x)$ = Integrand
+- $F(x)$ = Antiderivative
+
+### Example
+
+Evaluate:
+
+$$
+\int_0^2 2x\,dx
+$$
+
+Solution:
+
+First, integrate:
+
+$$
+\int 2x\,dx=x^2
+$$
+
+Now apply the upper and lower limits:
+
+$$
+=[x^2]_0^2
+$$
+
+$$
+=2^2-0^2
+$$
+
+$$
+=4-0
+$$
+
+$$
+\boxed{=4}
+$$
+
+**Note:** A definite integral gives a numerical value, while an indefinite integral gives a function with a constant of integration.
+
+---
+
+## 5. Riemann Sum
+
+### Definition
+
+A Riemann Sum is a method of approximating the definite integral of a function by dividing the area under a curve into several small rectangles and adding their areas.
+
+As the number of rectangles increases and their widths approach zero, the approximation approaches the exact definite integral, provided the function is integrable.
+
+### General Formula
+
+$$
+\boxed{
+\sum_{i=1}^{n}f(x_i^*)\Delta x
+}
+$$
+
+Where:
+
+- $n$ = Number of rectangles
+- $f(x_i^*)$ = Function value at a selected point in the interval
+- $\Delta x$ = Width of each rectangle
+- $x_i^*$ = Sample point in the $i$-th interval
+
+For equal-width rectangles,
+
+$$
+\Delta x=\frac{b-a}{n}
+$$
+
+### Riemann Sum and Definite Integral
+
+The definite integral can be expressed as the limit of a Riemann Sum:
+
+$$
+\boxed{
+\int_a^b f(x)\,dx
+=
+\lim_{n\to\infty}
+\sum_{i=1}^{n}f(x_i^*)\Delta x
+}
+$$
+
+### Example
+
+Approximate the area under the curve:
+
+$$
+f(x)=x
+$$
+
+Over the interval $[0,2]$, using 2 right-endpoint rectangles.
+
+Step 1: Calculate rectangle width.
+
+$$
+\Delta x=\frac{2-0}{2}=1
+$$
+
+Step 2: Select right endpoints.
+
+$$
+x_1=1,\quad x_2=2
+$$
+
+Step 3: Calculate function values.
+
+$$
+f(1)=1,\quad f(2)=2
+$$
+
+Step 4: Calculate the Riemann Sum.
+
+$$
+A\approx f(1)(1)+f(2)(1)
+$$
+
+$$
+=1+2
+$$
+
+$$
+\boxed{A\approx3}
+$$
+
+The exact area is:
+
+$$
+\int_0^2 x\,dx
+=
+\left[\frac{x^2}{2}\right]_0^2
+$$
+
+$$
+=\frac{4}{2}-0
+$$
+
+$$
+\boxed{A=2}
+$$
+
+The Riemann Sum gives an approximation. Increasing the number of rectangles makes the approximation more accurate.
+
+---
+
+## 6. Basic Rules of Integration
+
+### Rule 1: Power Rule
+
+If,
+
+$$
+n\neq -1
+$$
+
+Then,
+
+$$
+\boxed{
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C
+}
+$$
+
+Example:
+
+$$
+\int x^3\,dx
+$$
+
+$$
+\boxed{=\frac{x^4}{4}+C}
+$$
+
+### Rule 2: Constant Rule
+
+The integral of a constant is the constant multiplied by the variable.
+
+$$
+\boxed{\int k\,dx=kx+C}
+$$
+
+Example:
+
+$$
+\int 7\,dx
+$$
+
+$$
+\boxed{=7x+C}
+$$
+
+### Rule 3: Constant Multiple Rule
+
+A constant can be taken outside the integral.
+
+$$
+\boxed{
+\int kf(x)\,dx=k\int f(x)\,dx
+}
+$$
+
+Example:
+
+$$
+\int 4x^2\,dx
+$$
+
+$$
+=4\int x^2\,dx
+$$
+
+$$
+\boxed{=\frac{4x^3}{3}+C}
+$$
+
+### Rule 4: Sum Rule
+
+The integral of a sum is equal to the sum of the individual integrals.
+
+$$
+\boxed{
+\int[f(x)+g(x)]\,dx
+=
+\int f(x)\,dx+\int g(x)\,dx
+}
+$$
+
+Example:
+
+$$
+\int(x^2+3x)\,dx
+$$
+
+$$
+=\int x^2\,dx+\int 3x\,dx
+$$
+
+$$
+=\frac{x^3}{3}+\frac{3x^2}{2}+C
+$$
+
+### Rule 5: Difference Rule
+
+The integral of a difference is equal to the difference of the individual integrals.
+
+$$
+\boxed{
+\int[f(x)-g(x)]\,dx
+=
+\int f(x)\,dx-\int g(x)\,dx
+}
+$$
+
+Example:
+
+$$
+\int(x^3-2x)\,dx
+$$
+
+$$
+=\frac{x^4}{4}-x^2+C
+$$
+
+---
+
+## 7. Properties of Definite Integrals
+
+Definite integrals have several important properties.
+
+### Property 1: Additivity Property
+
+**Definition:** The integral over an interval can be divided into two or more smaller intervals, and the total integral is the sum of the integrals over those intervals.
+
+### Formula
+
+$$
+\boxed{
+\int_a^b f(x)\,dx
+=
+\int_a^c f(x)\,dx+
+\int_c^b f(x)\,dx
+}
+$$
+
+Where $a\leq c\leq b$.
+
+### Example
+
+Evaluate:
+
+$$
+\int_0^2 x\,dx
+$$
+
+Using $c=1$:
+
+$$
+=\int_0^1 x\,dx+\int_1^2 x\,dx
+$$
+
+First integral:
+
+$$
+\int_0^1 x\,dx
+=
+\left[\frac{x^2}{2}\right]_0^1
+=\frac12
+$$
+
+Second integral:
+
+$$
+\int_1^2 x\,dx
+=
+\left[\frac{x^2}{2}\right]_1^2
+$$
+
+$$
+=2-\frac12=\frac32
+$$
+
+Therefore,
+
+$$
+=\frac12+\frac32
+$$
+
+$$
+\boxed{=2}
+$$
+
+### Property 2: Reversal of Limits
+
+**Definition:** If the upper and lower limits of a definite integral are reversed, the sign of the integral changes.
+
+### Formula
+
+$$
+\boxed{
+\int_a^b f(x)\,dx
+=
+-\int_b^a f(x)\,dx
+}
+$$
+
+### Example
+
+Evaluate:
+
+$$
+\int_0^2 x\,dx=2
+$$
+
+If we reverse the limits:
+
+$$
+\int_2^0 x\,dx
+$$
+
+$$
+=-\int_0^2 x\,dx
+$$
+
+$$
+\boxed{=-2}
+$$
+
+### Property 3: Zero Width Integral
+
+**Definition:** If the upper and lower limits of a definite integral are equal, the value of the integral is always zero.
+
+### Formula
+
+$$
+\boxed{
+\int_a^a f(x)\,dx=0
+}
+$$
+
+### Example
+
+Evaluate:
+
+$$
+\int_3^3 x^2\,dx
+$$
+
+Since both limits are equal,
+
+$$
+\boxed{=0}
+$$
+
+---
+
+## 8. Other Important Properties of Definite Integrals
+
+### Property 4: Constant Function
+
+$$
+\boxed{
+\int_a^b k\,dx=k(b-a)
+}
+$$
+
+Example:
+
+$$
+\int_1^4 3\,dx
+=3(4-1)
+$$
+
+$$
+\boxed{=9}
+$$
+
+### Property 5: Integral of a Sum
+
+$$
+\boxed{
+\int_a^b[f(x)+g(x)]\,dx
+=
+\int_a^b f(x)\,dx+
+\int_a^b g(x)\,dx
+}
+$$
+
+### Property 6: Constant Multiple
+
+$$
+\boxed{
+\int_a^b kf(x)\,dx
+=
+k\int_a^b f(x)\,dx
+}
+$$
+
+---
+
+## 9. Applications of Integration in Machine Learning
+
+Integration is important in Machine Learning, especially in probability, statistics and continuous mathematical models.
+
+### Application 1: Probability Distribution
+
+For a continuous random variable $X$, the probability density function (PDF) describes the distribution of possible values.
+
+The probability that $X$ lies between $a$ and $b$ is:
+
+$$
+\boxed{
+P(a\leq X\leq b)=\int_a^b f(x)\,dx
+}
+$$
+
+Where $f(x)$ is the probability density function.
+
+### Application 2: Expected Value
+
+Integration is used to calculate the expected value (mean) of a continuous random variable.
+
+$$
+\boxed{
+E[X]=\int_{-\infty}^{\infty}xf(x)\,dx
+}
+$$
+
+This gives the theoretical average value of a continuous random variable.
+
+### Application 3: Area Under a Curve
+
+Integration calculates the area under a function over a specified interval.
+
+In Machine Learning, the area under a probability density curve represents probability over an interval.
+
+### Application 4: Continuous Probability Models
+
+Many Machine Learning models use continuous probability distributions, such as:
+
+- Normal Distribution
+- Exponential Distribution
+- Uniform Distribution
+
+Integration helps calculate probabilities and statistical quantities from these distributions.
+
+---
+
+## 10. Difference Between Definite and Indefinite Integral
+
+| Definite Integral | Indefinite Integral |
+|---|---|
+| Has upper and lower limits. | Has no limits. |
+| Produces a numerical value. | Produces a family of functions. |
+| Does not require a constant $C$ in the final evaluation. | Includes a constant of integration $C$. |
+| Used to calculate accumulated values over an interval. | Used to find antiderivatives. |
+| Example: $\int_0^2 2x\,dx=4$ | Example: $\int 2x\,dx=x^2+C$ |
+
+---
+
+## 11. Practice Questions
+
+### Question 1
+
+Evaluate:
+
+$$
+\int x^4\,dx
+$$
+
+**Answer:**
+
+$$
+\boxed{\frac{x^5}{5}+C}
+$$
+
+### Question 2
+
+Evaluate:
+
+$$
+\int 6x^2\,dx
+$$
+
+**Answer:**
+
+$$
+\boxed{2x^3+C}
+$$
+
+### Question 3
+
+Evaluate:
+
+$$
+\int_0^3 2x\,dx
+$$
+
+**Answer:**
+
+$$
+=[x^2]_0^3
+$$
+
+$$
+\boxed{=9}
+$$
+
+### Question 4
+
+Evaluate:
+
+$$
+\int_1^2 4x\,dx
+$$
+
+**Answer:**
+
+$$
+=[2x^2]_1^2
+$$
+
+$$
+=8-2
+$$
+
+$$
+\boxed{=6}
+$$
+
+### Question 5
+
+Evaluate:
+
+$$
+\int_2^2 (x^2+3)\,dx
+$$
+
+**Answer:**
+
+$$
+\boxed{=0}
+$$
+
+### Question 6
+
+Evaluate using reversal of limits:
+
+$$
+\int_3^1 2x\,dx
+$$
+
+**Answer:**
+
+$$
+=-\int_1^3 2x\,dx
+$$
+
+$$
+=-[x^2]_1^3
+$$
+
+$$
+\boxed{=-8}
+$$
+
+---
+
+## 12. Summary
+
+- Integration is the reverse process of differentiation.
+- Indefinite Integral has no upper or lower limits and includes a constant of integration.
+- Definite Integral has upper and lower limits and gives a numerical value.
+- Riemann Sum approximates the area under a curve using rectangles.
+- The Power Rule is one of the basic rules of integration.
+- Additivity Property divides an integral into smaller intervals.
+- Reversal of Limits changes the sign of the integral.
+- Zero Width Integral always equals zero.
+- Integration is used in Machine Learning for probability distributions and expected values.
+
+### Most Important Formulas
+
+**Indefinite Integral:**
+
+$$
+\boxed{
+\int f(x)\,dx=F(x)+C
+}
+$$
+
+**Definite Integral:**
+
+$$
+\boxed{
+\int_a^b f(x)\,dx=F(b)-F(a)
+}
+$$
+
+**Riemann Sum:**
+
+$$
+\boxed{
+\int_a^b f(x)\,dx=
+\lim_{n\to\infty}
+\sum_{i=1}^{n}f(x_i^*)\Delta x
+}
+$$
+
+**Power Rule:**
+
+$$
+\boxed{
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C
+}
+$$
+
+**Additivity:**
+
+$$
+\boxed{
+\int_a^b f(x)\,dx=
+\int_a^c f(x)\,dx+
+\int_c^b f(x)\,dx
+}
+$$
+
+**Reversal of Limits:**
+
+$$
+\boxed{
+\int_a^b f(x)\,dx=
+-\int_b^a f(x)\,dx
+}
+$$
+
+**Zero Width Integral:**
+
+$$
+\boxed{
+\int_a^a f(x)\,dx=0
+}
+$$
+
+---
+
+
