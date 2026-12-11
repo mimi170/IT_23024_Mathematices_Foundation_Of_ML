@@ -45,4 +45,24 @@ MAX_SIZE = 100
 PI_VALUE = 3.1416
 STUDENT_NAME = "Mimi"
 ```
+## Definition of Instantiation
+
+Instantiation is the process of creating an object (instance) from a class in Python.
+
+## Example: Creating a Class and Objects
+
+```python
+# Creating a class
+class BookClass:
+    pass
+
+# Creating objects (Instantiation)
+book1 = BookClass()
+book2 = BookClass()
+
+# Displaying objects
+print(book1)
+print(book2)
+```
+
 
