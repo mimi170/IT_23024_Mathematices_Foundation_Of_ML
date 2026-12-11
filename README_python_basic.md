@@ -106,6 +106,39 @@ book1 = BookClass()
 # Calling the method
 book1.display()
 ```
+## Constructor (`__init__`) in Python
+
+**Definition:** The `__init__()` method is a special method in Python that is automatically called when an object is created. It is used to initialize the object's attributes.
+
+## Example: Using `__init__()`
+
+```python
+# Creating a class
+class BookClass:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+# Creating objects
+book1 = BookClass("Python Programming", "John")
+book2 = BookClass("Data Science", "David")
+
+# Accessing attributes
+print(book1.title)
+print(book1.author)
+
+print(book2.title)
+print(book2.author)
+```
+
+## Output
+
+```text
+Python Programming
+John
+Data Science
+David
+```
 
 **Output:**
 ```text
