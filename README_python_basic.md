@@ -46,12 +46,3 @@ PI_VALUE = 3.1416
 STUDENT_NAME = "Mimi"
 ```
 
-### 5. Kebab Case
-Words are separated by hyphens.
-
-```python
-student-name
-book-title
-```
-
-**Note:** Kebab Case is not valid for normal Python variable or class names.
