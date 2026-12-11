@@ -144,4 +144,31 @@ David
 ```text
 Welcome to Python Programming
 ```
+## Inheritance in Python
 
+**Definition:** Inheritance is an object-oriented programming concept in which one class (child class) inherits the attributes and methods of another class (parent class). It helps to reuse existing code.
+
+## Example: Inheritance in Python
+
+```python
+# Parent class
+class Book:
+    def display(self):
+        print("This is a book.")
+
+# Child class
+class PythonBook(Book):
+    pass
+
+# Creating an object
+book1 = PythonBook()
+
+# Calling inherited method
+book1.display()
+```
+
+## Output
+
+```text
+This is a book.
+```
