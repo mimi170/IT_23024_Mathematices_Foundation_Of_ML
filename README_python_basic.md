@@ -64,5 +64,51 @@ book2 = BookClass()
 print(book1)
 print(book2)
 ```
+## 1. Attributes in Python
 
+**Definition:** Attributes are variables defined inside a class that store data or describe the properties of an object.
+
+### Example: Class Attributes
+
+```python
+class BookClass:
+    title = "Python Programming"
+    author = "John"
+
+# Creating an object
+book1 = BookClass()
+
+# Accessing attributes
+print(book1.title)
+print(book1.author)
+```
+
+**Output:**
+```text
+Python Programming
+John
+```
+
+## 2. Methods in Python
+
+**Definition:** A method is a function defined inside a class that describes the behavior or actions of an object.
+
+### Example: Class Method
+
+```python
+class BookClass:
+    def display(self):
+        print("Welcome to Python Programming")
+
+# Creating an object
+book1 = BookClass()
+
+# Calling the method
+book1.display()
+```
+
+**Output:**
+```text
+Welcome to Python Programming
+```
 
