@@ -248,3 +248,33 @@ def even_number_printer(n):
 
 even_number_printer(50)
 ```
+### Introduction to NumPy in Python Programming
+
+**NumPy (Numerical Python)** is a powerful Python library used for numerical and scientific computing. It provides a special data structure called an **N-dimensional array (ndarray)** to store and process numerical data efficiently.
+
+### How NumPy Is Used
+
+1. **Array Creation:** Creates one-dimensional, two-dimensional, and multidimensional arrays.
+2. **Mathematical Operations:** Performs addition, subtraction, multiplication, division, and other mathematical calculations.
+3. **Array Manipulation:** Reshapes, joins, splits, sorts, and indexes arrays.
+4. **Statistical Operations:** Calculates mean, median, standard deviation, minimum, and maximum values.
+5. **Linear Algebra:** Performs matrix multiplication, transpose, inverse, and determinant calculations.
+6. **Random Number Generation:** Generates random numbers and random arrays.
+7. **Data Analysis:** Helps process and analyze large numerical datasets.
+8. **Machine Learning:** Supports numerical calculations used in ML algorithms.
+
+### Why Use NumPy?
+
+- Faster than traditional Python lists for numerical operations.
+- Uses memory efficiently.
+- Supports multidimensional arrays.
+- Provides many built-in mathematical functions.
+- Makes complex numerical calculations easier.
+
+### Importing NumPy
+
+```python
+import numpy as np
+```
+
+Here, `np` is the standard alias used for NumPy.
