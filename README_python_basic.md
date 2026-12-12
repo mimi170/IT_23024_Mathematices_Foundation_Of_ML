@@ -228,3 +228,23 @@ print("the data type of marks is", type(marks))
 print("your marks are", marks)
 print("your marks are", marks[0], marks[1], marks[2])
 ```
+### Loop, Condition ও Even Number Printer Function
+
+**Example 1: Loop and Condition**
+
+```python
+for i in range(10):
+    if (i + 1) % 2 == 0:
+        print(i + 1)
+```
+
+**Example 2: Even Number Printer Function**
+
+```python
+def even_number_printer(n):
+    for i in range(n):
+        if (i + 1) % 2 == 0:
+            print(i + 1)
+
+even_number_printer(50)
+```
