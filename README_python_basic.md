@@ -172,3 +172,59 @@ book1.display()
 ```text
 This is a book.
 ```
+### Python Basics – Quick Recap
+
+**Why Python?**
+
+- Simple, readable syntax
+- Large ecosystem of libraries
+- Preferred language for ML, DS
+
+### Core Concepts
+
+- **Variables and data types:** `int`, `float`, `str`, `bool`, `list`
+- **Conditions and loops:** `if`, `for`, `while`
+- **Functions:** Define reusable code blocks with `def`
+
+
+
+**1. Function:** A function is a reusable block of code that performs a specific task.
+
+**2. Data Types:** Data types define the type of data a variable can store, such as `int`, `float`, `str`, and `bool`.
+
+**3. List:** A list is an ordered and mutable collection of items in Python. It is created using square brackets `[]`.
+
+### 1. Basic Functions, Data Types & List
+
+**Example 1: Basic Function**
+
+```python
+def print_your_name(name):
+    print(f"your name is {name}")
+
+print_your_name("Your Name")
+```
+
+**Example 2: Function and Data Types**
+
+```python
+def info_function(name, age, height):
+    print("the data type of age is", type(age))
+    print("the data type of height is", type(height))
+    print("the data type of name is", type(name))
+    return f"your name is {name}, age is {age} and height is {height} cm"
+
+function_result = info_function("Your Name", 31, 175.5)
+print(function_result)
+print(type(function_result))
+```
+
+**Example 3: List**
+
+```python
+marks = [31, 42, 27]
+
+print("the data type of marks is", type(marks))
+print("your marks are", marks)
+print("your marks are", marks[0], marks[1], marks[2])
+```
