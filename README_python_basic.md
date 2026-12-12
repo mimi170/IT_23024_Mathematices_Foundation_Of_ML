@@ -278,3 +278,176 @@ import numpy as np
 ```
 
 Here, `np` is the standard alias used for NumPy.
+
+### Introduction to Pandas
+
+1. Understand what Pandas is and why it's used.
+2. Load real-world datasets (like CSV files).
+3. Explore, clean, and transform data.
+4. Perform aggregations and basic analysis.
+5. Apply concepts via a mini hands-on project.
+
+### Problem Before Pandas
+
+NumPy arrays are powerful but lack labels.
+
+Hard to analyze tabular (row-column) data with plain arrays.
+
+Real-world data comes in CSV, Excel, SQL, and JSON formats, not arrays.
+
+### Pandas to the Rescue
+
+- Built on top of NumPy.
+- Two core structures:
+  - **Series:** 1D labeled array.
+  - **DataFrame:** 2D labeled table (rows + columns).
+ 
+### Pandas Series and DataFrame Example
+
+```python
+import pandas as pd
+
+# Series example
+s = pd.Series([10, 20, 30], index=['a', 'b', 'c'])
+
+# DataFrame example
+df = pd.DataFrame({
+    'Name': ['Alice', 'Bob'],
+    'Age': [25, 30]
+})
+```
+### Why Pandas?
+
+Pandas is the foundation of modern data science in Python.
+
+| **Need** | **Pandas Feature** |
+|---|---|
+| Handle CSV/Excel/SQL files | `read_csv`, `read_excel`, `read_sql` |
+| Filter, clean, and transform | `.loc[]`, `.dropna()`, `.fillna()`, `.map()` |
+| Group and summarize data | `.groupby()`, `.agg()` |
+| Integrate with visualization | Works well with Matplotlib & Seaborn |
+
+### Pandas Series: An Introduction
+
+**What is a Series?**
+
+A Series is a 1-dimensional labeled array. It can hold any data type: integers, floats, strings, and even Python objects.
+
+Think of it as a single column of a spreadsheet or a dictionary with ordering.
+
+### Pandas DataFrame: An Introduction
+
+A DataFrame is a two-dimensional labeled data structure in Pandas. It's similar to an Excel spreadsheet or an SQL table, with rows and columns, each having labels (index and column names).
+
+> It is the core data structure of Pandas and the most commonly used object for analyzing structured data.
+
+### DataFrame Structure
+
+A DataFrame is made up of:
+
+- Rows (records)
+- Columns (features or attributes)
+- An Index (row labels)
+
+### Benefits of Pandas DataFrame
+
+| **Benefit** | **Description** |
+|---|---|
+| **Labeled Data** | Easy access using column names or row labels. |
+| **Flexible Selection** | Slice by row/column labels or positions. |
+| **Easy Data Loading** | Read from CSV, Excel, SQL, JSON, etc. |
+| **Integrated Cleaning** | Handle missing values and type conversion. |
+| **Built-in Aggregation** | `.groupby()`, `.agg()`, `.sum()`, `.mean()` |
+| **Transformation Pipelines** | Filtering, sorting, merging, and reshaping. |
+| **ML-Ready** | Used as input/output in Scikit-learn, XGBoost, etc. |
+
+### Exploring the Data
+
+
+df.head()      # First 5 rows
+df.tail()      # Last 5 rows
+df.info()      # Data types and non-null counts
+df.describe()  # Summary statistics
+
+### Accessing Columns
+
+df['species']                  # Single column
+df[['sepal_length', 'species']]  # Multiple columns
+
+### Accessing Rows
+
+df.iloc[0]     # Row by index position
+df.loc[0]      # Row by label
+df.iloc[0:3]   # First 3 rows
+
+### Conditional Filtering
+
+df[df['sepal_length'] > 6]
+
+df[(df['sepal_length'] > 6) & (df['species'] == 'setosa')]
+
+### Column Operations
+
+df['sepal_ratio'] = df['sepal_length'] / df['sepal_width']
+
+# Data Visualization Libraries for ML
+
+### What will you learn from this lecture?
+
+- Understand the importance of visualization in ML
+- Learn how to use Matplotlib and Seaborn
+- Explore interactive plots with Plotly
+- Identify data patterns, correlations, and potential preprocessing steps
+- Perform a hands-on EDA (Exploratory Data Analysis) on the Titanic dataset
+
+  ### DATA VISUALIZATION IN THE MACHINE LEARNING WORKFLOW
+
+- **Exploratory Data Analysis (EDA):** Understand the shape, distribution, outliers, and patterns in data before training any model.
+- **Feature Engineering:** Discover important features and relationships.
+- **Model Interpretation:** Visualize residuals, feature importances, confusion matrices, etc.
+- **Presentation:** Communicate insights with stakeholders.
+
+### Matplotlib - Foundation for All Plots
+
+Matplotlib is like the "C language" of visualization – fundamental but powerful. Most modern libraries (like Seaborn and Pandas plotting) are built on it.
+
+**Importing Matplotlib**
+
+import matplotlib.pyplot as plt
+### Introduction to Scikit-learn
+
+By the end of this lecture, students will:
+
+1. Understand the ML pipeline using Scikit-learn.
+2. Learn KNN & Decision Trees.
+3. Perform data preprocessing and evaluation.
+4. Implement an end-to-end classification pipeline.
+
+### What is Machine Learning?
+
+> Machine Learning is the field of study that gives computers the ability to learn **without being explicitly programmed**.
+
+### Types of ML
+
+- **1. Supervised Learning:** Predict based on labeled data (e.g., classification, regression).
+- **2. Unsupervised Learning:** Discover patterns without labels (e.g., clustering).
+- **3. Reinforcement Learning:** Learn via rewards/punishments.
+
+### THE ML WORKFLOW
+
+- **1. Data Collection:** Gather data (CSV, API, sensors, etc.).
+- **2. Data Preprocessing:** Handle missing values, scale data.
+- **3. Train/Test Split:** Separate training and testing data.
+- **4. Model Training:** Use algorithm to learn from training data.
+- **5. Model Evaluation:** Measure accuracy, precision, recall.
+- **6. Inference:** Make predictions on new data.
+
+  ### What is Scikit-learn?
+
+- Scikit-learn is Python's most-used ML library for traditional models.
+- Built on NumPy, SciPy, and Matplotlib.
+- Provides consistent API for:
+  - Models (`fit`, `predict`)
+  - Preprocessing
+  - Evaluation
+  - Pipelines
